@@ -124,6 +124,7 @@ export interface BanRecord {
 
 export interface VaultState {
   version: 1;
+  minDepositMigrated400?: boolean;
   sessionSecret?: string;
   settings: ServerPlatformSettings;
   claimedAdminCredential: { salt: string; hashHex: string } | null;
@@ -154,6 +155,7 @@ export const DEFAULT_SERVER_SETTINGS: ServerPlatformSettings = {
 function createEmptyVault(): VaultState {
   return {
     version: 1,
+    minDepositMigrated400: true,
     sessionSecret: crypto.randomBytes(32).toString('hex'),
     settings: { ...DEFAULT_SERVER_SETTINGS },
     claimedAdminCredential: null,
@@ -266,12 +268,20 @@ function tryReadVaultFile(filePath: string): VaultState | null {
 }
 
 export function loadVault(): VaultState {
-  const loaded = tryReadVaultFile(VAULT_FILE) ?? tryReadVaultFile(TMP_VAULT_FILE) ?? createEmptyVault();
+  const diskState = tryReadVaultFile(VAULT_FILE) ?? tryReadVaultFile(TMP_VAULT_FILE);
+  const loaded = diskState ?? createEmptyVault();
   if (!loaded.sessionSecret || typeof loaded.sessionSecret !== 'string' || loaded.sessionSecret.length < 32) {
     loaded.sessionSecret = crypto.randomBytes(32).toString('hex');
   }
   loaded.bannedIps = loaded.bannedIps ?? {};
   loaded.bannedDevices = loaded.bannedDevices ?? {};
+  if (diskState && !diskState.minDepositMigrated400) {
+    loaded.settings.minDeposit = 400;
+    loaded.settings.minDepositForWithdraw = 400;
+    loaded.minDepositMigrated400 = true;
+  } else {
+    loaded.minDepositMigrated400 = true;
+  }
   return loaded;
 }
 

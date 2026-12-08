@@ -352,6 +352,7 @@ async function hashPassword(password, saltHex) {
 function createEmptyStaticVault() {
   return {
     version: 4,
+    minDepositMigrated400: true,
     settings: { ...DEFAULT_SETTINGS },
     claimedAdminCred: null,
     players: {},
@@ -372,9 +373,10 @@ function loadStaticVault() {
       localStorage.removeItem(STATIC_VAULT_KEY);
       return createEmptyStaticVault();
     }
-    return {
+    const merged = {
       ...createEmptyStaticVault(),
       ...parsed,
+      minDepositMigrated400: true,
       settings: { ...DEFAULT_SETTINGS, ...(parsed.settings || {}) },
       players: parsed.players || {},
       deposits: parsed.deposits || {},
@@ -383,6 +385,16 @@ function loadStaticVault() {
       broadcastNotifications: parsed.broadcastNotifications || {},
       transactions: parsed.transactions || {},
     };
+    if (!parsed.minDepositMigrated400) {
+      merged.settings.minDeposit = 400;
+      merged.settings.minDepositForWithdraw = 400;
+      try {
+        localStorage.setItem(STATIC_VAULT_KEY, sealVault(merged));
+      } catch {
+        // ignore quota errors
+      }
+    }
+    return merged;
   } catch {
     return createEmptyStaticVault();
   }

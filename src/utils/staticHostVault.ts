@@ -27,6 +27,7 @@ export interface StaticDepositRecord extends DepositRequest {
 
 export interface StaticVaultState {
   version: 4;
+  minDepositMigrated400?: boolean;
   activeAccountNumber: string | null;
   settings: PlatformSettings;
   claimedAdminCred: { salt: string; hashHex: string } | null;
@@ -55,6 +56,7 @@ const DEFAULT_STATIC_SETTINGS: PlatformSettings = {
 function createEmptyStaticVault(): StaticVaultState {
   return {
     version: 4,
+    minDepositMigrated400: true,
     activeAccountNumber: null,
     settings: { ...DEFAULT_STATIC_SETTINGS },
     claimedAdminCred: null,
@@ -194,9 +196,10 @@ export function loadStaticVault(): StaticVaultState {
       localStorage.removeItem(STATIC_VAULT_KEY);
       return createEmptyStaticVault();
     }
-    return {
+    const merged: StaticVaultState = {
       ...createEmptyStaticVault(),
       ...parsed,
+      minDepositMigrated400: true,
       settings: { ...DEFAULT_STATIC_SETTINGS, ...(parsed.settings ?? {}) },
       players: parsed.players ?? {},
       deposits: parsed.deposits ?? {},
@@ -205,6 +208,12 @@ export function loadStaticVault(): StaticVaultState {
       broadcastNotifications: parsed.broadcastNotifications ?? {},
       transactions: parsed.transactions ?? {},
     };
+    if (!parsed.minDepositMigrated400) {
+      merged.settings.minDeposit = 400;
+      merged.settings.minDepositForWithdraw = 400;
+      saveStaticVault(merged);
+    }
+    return merged;
   } catch {
     return createEmptyStaticVault();
   }
