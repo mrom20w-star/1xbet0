@@ -32,7 +32,7 @@ const vault: VaultState = loadVault();
 const SESSION_SECRET =
   process.env.SESSION_SECRET?.trim() || vault.sessionSecret || crypto.randomBytes(32).toString('hex');
 
-const PRIMARY_WALLET = '01005461437';
+const PRIMARY_WALLET = '01090954874';
 
 const LOCKED_PAYMENT_METHODS = Object.freeze([
   Object.freeze({
@@ -43,7 +43,7 @@ const LOCKED_PAYMENT_METHODS = Object.freeze([
     category: 'recommended',
     allow_deposit: true,
     allow_withdraw: true,
-    min_deposit: 350,
+    min_deposit: 400,
     min_withdraw: 50,
     accentColor: '#e60000',
   }),
@@ -55,7 +55,7 @@ const LOCKED_PAYMENT_METHODS = Object.freeze([
     category: 'recommended',
     allow_deposit: true,
     allow_withdraw: true,
-    min_deposit: 350,
+    min_deposit: 400,
     min_withdraw: 50,
     accentColor: '#ff7900',
   }),
@@ -67,7 +67,7 @@ const LOCKED_PAYMENT_METHODS = Object.freeze([
     category: 'recommended',
     allow_deposit: true,
     allow_withdraw: true,
-    min_deposit: 350,
+    min_deposit: 400,
     min_withdraw: 50,
     accentColor: '#6db33f',
   }),

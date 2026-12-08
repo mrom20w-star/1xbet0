@@ -79,7 +79,7 @@ export const ApplePage: React.FC = () => {
 
   const minBet = settings.minBet || 10;
   const maxBet = settings.maxBet || 5000;
-  const minDeposit = settings.minDeposit || 350;
+  const minDeposit = settings.minDeposit || 400;
 
   const [betStr, setBetStr] = useState('10');
   const [round, setRound] = useState<ActiveRound | null>(null);

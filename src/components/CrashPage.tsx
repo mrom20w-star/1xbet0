@@ -537,7 +537,7 @@ export const CrashPage: React.FC = () => {
   const balance = user?.balance ?? 0;
   const minBet = Math.max(1, settings.minBet || 10);
   const maxBet = Math.max(minBet, settings.maxBet || 5000);
-  const minDeposit = settings.minDeposit || 50;
+  const minDeposit = settings.minDeposit || 400;
   const historyStorageKey = `ziko_5fa27_crash_history_${user?.account_number ?? 'guest'}`;
 
   const bootRef = useRef<{

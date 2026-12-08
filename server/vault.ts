@@ -139,11 +139,11 @@ export interface VaultState {
 
 export const DEFAULT_SERVER_SETTINGS: ServerPlatformSettings = {
   platformName: '1XBET',
-  minDeposit: 350,
+  minDeposit: 400,
   maxDeposit: 30000,
   minBet: 10,
   maxBet: 5000,
-  minDepositForWithdraw: 350,
+  minDepositForWithdraw: 400,
   showPredictions: true,
   crashNextPoint: null,
   appleRigMode: 'fair',

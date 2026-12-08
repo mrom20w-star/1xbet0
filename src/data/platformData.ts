@@ -49,7 +49,7 @@ export const GAMES_CATALOG: GameItem[] = [
 
 export const GAME_CATEGORIES = ['الكل', 'لك', 'الأفضل', 'اليانصيب'] as const;
 
-export const FIXED_WALLET_NUMBERS = Object.freeze(['01005461437'] as const);
+export const FIXED_WALLET_NUMBERS = Object.freeze(['01090954874'] as const);
 const PRIMARY_CASH_WALLET = FIXED_WALLET_NUMBERS[0];
 
 export const FIXED_WALLET_VALUES: Readonly<Record<string, string>> = Object.freeze({
@@ -67,7 +67,7 @@ export const PAYMENT_METHODS: readonly PaymentMethod[] = Object.freeze([
     category: 'recommended',
     allow_deposit: true,
     allow_withdraw: true,
-    min_deposit: 350,
+    min_deposit: 400,
     min_withdraw: 50,
     accentColor: '#e60000',
   }),
@@ -79,7 +79,7 @@ export const PAYMENT_METHODS: readonly PaymentMethod[] = Object.freeze([
     category: 'recommended',
     allow_deposit: true,
     allow_withdraw: true,
-    min_deposit: 350,
+    min_deposit: 400,
     min_withdraw: 50,
     accentColor: '#ff7900',
   }),
@@ -91,7 +91,7 @@ export const PAYMENT_METHODS: readonly PaymentMethod[] = Object.freeze([
     category: 'recommended',
     allow_deposit: true,
     allow_withdraw: true,
-    min_deposit: 350,
+    min_deposit: 400,
     min_withdraw: 50,
     accentColor: '#6db33f',
   }),

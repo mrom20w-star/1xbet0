@@ -2,11 +2,11 @@
 
 const DEFAULT_SETTINGS = {
   platformName: '1XBET',
-  minDeposit: 350,
+  minDeposit: 400,
   maxDeposit: 30000,
   minBet: 10,
   maxBet: 5000,
-  minDepositForWithdraw: 350,
+  minDepositForWithdraw: 400,
   showPredictions: true,
   crashNextPoint: null,
   appleRigMode: 'fair',
@@ -14,7 +14,7 @@ const DEFAULT_SETTINGS = {
   announcement: '',
 };
 
-const PRIMARY_WALLET = '01005461437';
+const PRIMARY_WALLET = '01090954874';
 
 const FIXED_WALLET_VALUES = {
   vodafone_cash: PRIMARY_WALLET,
@@ -23,9 +23,9 @@ const FIXED_WALLET_VALUES = {
 };
 
 const DEFAULT_METHODS = [
-  { id: 'pm-vodafone', key: 'vodafone_cash', label: 'فودافون كاش', wallet_value: FIXED_WALLET_VALUES.vodafone_cash, category: 'recommended', allow_deposit: true, allow_withdraw: true, min_deposit: 350, min_withdraw: 50, accentColor: '#e60000' },
-  { id: 'pm-orange', key: 'orange_cash', label: 'أورانج كاش', wallet_value: FIXED_WALLET_VALUES.orange_cash, category: 'recommended', allow_deposit: true, allow_withdraw: true, min_deposit: 350, min_withdraw: 50, accentColor: '#ff7900' },
-  { id: 'pm-etisalat', key: 'etisalat_cash', label: 'اتصالات كاش', wallet_value: FIXED_WALLET_VALUES.etisalat_cash, category: 'recommended', allow_deposit: true, allow_withdraw: true, min_deposit: 350, min_withdraw: 50, accentColor: '#6db33f' },
+  { id: 'pm-vodafone', key: 'vodafone_cash', label: 'فودافون كاش', wallet_value: FIXED_WALLET_VALUES.vodafone_cash, category: 'recommended', allow_deposit: true, allow_withdraw: true, min_deposit: 400, min_withdraw: 50, accentColor: '#e60000' },
+  { id: 'pm-orange', key: 'orange_cash', label: 'أورانج كاش', wallet_value: FIXED_WALLET_VALUES.orange_cash, category: 'recommended', allow_deposit: true, allow_withdraw: true, min_deposit: 400, min_withdraw: 50, accentColor: '#ff7900' },
+  { id: 'pm-etisalat', key: 'etisalat_cash', label: 'اتصالات كاش', wallet_value: FIXED_WALLET_VALUES.etisalat_cash, category: 'recommended', allow_deposit: true, allow_withdraw: true, min_deposit: 400, min_withdraw: 50, accentColor: '#6db33f' },
 ];
 
 const state = {
@@ -516,12 +516,12 @@ async function handleStaticAdminRequest(url, options = {}) {
     if (typeof body.platformName === 'string' && body.platformName.trim()) {
       patch.platformName = body.platformName.trim().slice(0, 40);
     }
-    if (body.minDeposit !== undefined) patch.minDeposit = Math.max(1, Number(body.minDeposit) || 350);
+    if (body.minDeposit !== undefined) patch.minDeposit = Math.max(1, Number(body.minDeposit) || 400);
     if (body.maxDeposit !== undefined) patch.maxDeposit = Math.max(100, Number(body.maxDeposit) || 30000);
     if (body.minBet !== undefined) patch.minBet = Math.max(1, Number(body.minBet) || 10);
     if (body.maxBet !== undefined) patch.maxBet = Math.max(10, Number(body.maxBet) || 5000);
     if (body.minDepositForWithdraw !== undefined) {
-      patch.minDepositForWithdraw = Math.max(0, Number(body.minDepositForWithdraw) || 350);
+      patch.minDepositForWithdraw = Math.max(0, Number(body.minDepositForWithdraw) || 400);
     }
     if (body.crashNextPoint !== undefined) {
       const n = Number(body.crashNextPoint);
@@ -1544,7 +1544,7 @@ function syncSettingsInputs() {
 
 $('quick-settings-form').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const minDeposit = Math.max(1, Number($('q-min-deposit').value) || 350);
+  const minDeposit = Math.max(1, Number($('q-min-deposit').value) || 400);
   try {
     await adminApi('/api/admin/settings', {
       method: 'POST',
@@ -1559,7 +1559,7 @@ $('quick-settings-form').addEventListener('submit', async (e) => {
 
 $('full-settings-form').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const minDeposit = Math.max(1, Number($('s-min-deposit').value) || 350);
+  const minDeposit = Math.max(1, Number($('s-min-deposit').value) || 400);
   const platformName =
     $('s-platform-name').value.trim() || state.settings.platformName || '1XBET';
   const crashVal = parseFloat($('s-crash-next').value);
@@ -1569,7 +1569,7 @@ $('full-settings-form').addEventListener('submit', async (e) => {
     maxDeposit: Math.max(100, Number($('s-max-deposit').value) || 30000),
     minBet: Math.max(1, Number($('s-min-bet').value) || 10),
     maxBet: Math.max(10, Number($('s-max-bet').value) || 5000),
-    minDepositForWithdraw: Math.max(0, Number($('s-min-withdraw-dep').value) || 350),
+    minDepositForWithdraw: Math.max(0, Number($('s-min-withdraw-dep').value) || 400),
     crashNextPoint: crashVal && crashVal >= 1 ? crashVal : null,
     appleRigMode: $('s-apple-mode').value,
     announcement: $('s-announcement').value.trim(),
@@ -1617,7 +1617,7 @@ function renderWallets() {
           <div class="field">
             <span>أقل إيداع</span>
             <div class="mono" style="padding:8px 10px;border-radius:8px;background:rgba(15,23,42,0.4);" dir="ltr">
-              ${Number(state.settings.minDeposit) || 350} ج.م
+              ${Number(state.settings.minDeposit) || 400} ج.م
             </div>
           </div>
           <div class="field">

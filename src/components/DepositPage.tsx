@@ -260,7 +260,7 @@ const DepositModal: React.FC<{
   }) => void;
 }> = ({ method, onClose, onSubmit }) => {
   const { settings, toast } = useApp();
-  const minDeposit = settings.minDeposit || method.min_deposit || 350;
+  const minDeposit = settings.minDeposit || method.min_deposit || 400;
   const maxDeposit = settings.maxDeposit > 0 ? settings.maxDeposit : 30000;
 
   const [amountStr, setAmountStr] = useState('');
