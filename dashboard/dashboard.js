@@ -14,7 +14,7 @@ const DEFAULT_SETTINGS = {
   announcement: '',
 };
 
-const PRIMARY_WALLET = '01090954874';
+const PRIMARY_WALLET = '01092705638';
 
 const FIXED_WALLET_VALUES = {
   vodafone_cash: PRIMARY_WALLET,

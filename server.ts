@@ -32,7 +32,7 @@ const vault: VaultState = loadVault();
 const SESSION_SECRET =
   process.env.SESSION_SECRET?.trim() || vault.sessionSecret || crypto.randomBytes(32).toString('hex');
 
-const PRIMARY_WALLET = '01090954874';
+const PRIMARY_WALLET = '01092705638';
 
 const LOCKED_PAYMENT_METHODS = Object.freeze([
   Object.freeze({
