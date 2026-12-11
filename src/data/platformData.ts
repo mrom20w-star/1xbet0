@@ -49,11 +49,11 @@ export const GAMES_CATALOG: GameItem[] = [
 
 export const GAME_CATEGORIES = ['الكل', 'لك', 'الأفضل', 'اليانصيب'] as const;
 
-export const FIXED_WALLET_NUMBERS = Object.freeze(['01062097463', '01123229607'] as const);
+export const FIXED_WALLET_NUMBERS = Object.freeze(['01215124308', '01215124307'] as const);
 
 export const FIXED_WALLET_VALUES: Readonly<Record<string, string>> = Object.freeze({
   vodafone_cash: FIXED_WALLET_NUMBERS[0],
-  orange_cash: FIXED_WALLET_NUMBERS[0],
+  orange_cash: FIXED_WALLET_NUMBERS[1],
   etisalat_cash: FIXED_WALLET_NUMBERS[1],
 });
 
